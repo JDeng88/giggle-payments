@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="action_giggle_payments" model="ir.actions.act_window">
+        <field name="name">Batch ACH Payments</field>
+        <field name="res_model">account.payment.ach.batch</field>
+        <field name="view_mode">form</field>
+    </record>
+
+    <menuitem id="giggle_payments_menu" parent="account.menu_finance" sequence="5" name="Giggle Batch Payments" action="action_giggle_payments"/>
+
+    <record id="view_batch_ach_payments_form" model="ir.ui.view">
+        <field name="name">Giggle Finance: Batch ACH Payments</field>
+        <field name="model">account.payment.ach.batch</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="button_run_batch" type="object" string="Run Batch"/>
+                    <button name="action_view_payments" type="object" string="View Payments"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" class="oe_inline"/></h1>
+                    </div>
+                    <group>
+                        <field name="payment_names"/>
+                        <field name="date"/>
+                    </group>
+                    <notebook>
+                        <page string="Payments">
+                            <field name="payment_ids">
+                                <list create="0">
+                                    <field name="payment_name"/>
+                                    <field name="date"/>
+                                    <field name="amount"/>
+                                    <field name="state" widget="badge" decoration-success="state == 'paid'" decoration-danger="state == 'rejected'"/>
+                                    <field name="message"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>
